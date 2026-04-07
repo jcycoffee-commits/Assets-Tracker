@@ -1,0 +1,58 @@
+
+{
+  "navDashboard": "Dashboard",
+  "navAccounts": "Accounts",
+  "navTransactions": "Transactions",
+  "navSettings": "Settings",
+
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsThemeDay": "Day Mode",
+  "settingsThemeDark": "Dark Mode",
+  "settingsLanguage": "Language",
+  "settingsLanguageAuto": "Auto (System Default)",
+  "settingsLanguageEnglish": "English",
+  "settingsBackup": "Backup Data",
+  "settingsBackupDescription": "Create a JSON file backup of all your accounts, transactions, and custom item appearances. Keep this file safe.",
+  "settingsBackupButton": "Create & Download Backup",
+  "settingsRestore": "Restore Data",
+  "settingsRestoreWarning": "Restoring from a backup will overwrite ALL existing data. Are you sure you want to proceed?",
+  "settingsRestoreButton": "Select Backup File & Restore",
+  "settingsRestoreInProgress": "Restoring...",
+  "settingsReset": "Reset Application",
+  "settingsResetWarning": "DANGER ZONE: This will permanently delete all your accounts, transactions, and settings. This action is irreversible.",
+  "settingsResetConfirmation1": "DANGER! This will delete ALL your accounts, transactions, and custom item settings. This action is irreversible. Are you absolutely sure?",
+  "settingsResetConfirmation2": "SECOND CONFIRMATION: Please confirm you want to erase everything. There is no undo.",
+  "settingsResetButton": "Clear All Application Data",
+  
+  "notificationBackupSuccess": "Backup saved as {fileName}",
+  "notificationBackupError": "Error saving backup: {errorMessage}",
+  "notificationBackupCancelled": "Backup save cancelled by user.",
+  "notificationRestoreOverwriteConfirm": "Restoring from a backup will overwrite ALL existing data. Are you sure you want to proceed?",
+  "notificationRestoreSuccess": "Data restored successfully from backup.",
+  "notificationRestoreError": "Failed to restore backup: {errorMessage}",
+  "notificationRestoreFileReadError": "Error reading backup file.",
+  "notificationClearAllConfirm1": "Clear data cancelled (first confirmation).",
+  "notificationClearAllConfirm2": "Clear data cancelled (second confirmation).",
+  "notificationClearAllSuccess": "All application data has been cleared.",
+
+  "accountCardEdit": "Edit Account: {accountName}",
+  "accountCardAddTransaction": "Add Transaction to {accountName}",
+  "accountCardViewTransactions": "Transactions for {accountName}",
+  "accountCardDeleteConfirm": "Are you sure you want to delete account \"{accountName}\" and all its transactions? This action cannot be undone.",
+
+  "transactionEditTitle": "Edit Transaction",
+  "transactionDeleteConfirm": "Are you sure you want to delete this transaction of {amount} {itemSymbol}?",
+
+  "filterShow": "Show Filters",
+  "filterHide": "Hide Filters",
+
+  "generalCancel": "Cancel",
+  "generalConfirm": "Confirm",
+  "generalSave": "Save Changes",
+  "generalCreate": "Create",
+  "generalAdd": "Add",
+  "generalError": "Error",
+  "generalSuccess": "Success",
+  "generalInfo": "Info"
+}

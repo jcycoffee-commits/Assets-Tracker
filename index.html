@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assets Tracker - Offline Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Dark Theme (Default) - Night Sky & Dark Sand/Rock */
+      --color-primary: #1A2C3D; /* Dark Desaturated Blue (Night Sky) */
+      --color-secondary: #5C89B4; /* Muted Medium Blue (Moonlight/Accent) */
+      --color-accent-green: #2DD4BF; /* Teal-400 (Existing vibrant accent) */
+      --color-accent-coral: #FF6B6B; /* Custom Coral (Existing vibrant accent) */
+      --color-card-bg: #3E352F; /* Dark Brownish/Sand (Dark Sand/Rock) */
+      --color-header-bg: var(--color-bright-yellow); /* Deep Ocean Blue for Header - Updated */
+      --color-text-main: #EAEAEA; /* Very Light Gray */
+      --color-text-muted: #A0AEC0; /* Cool Gray */
+      --color-text-muted-rgb: 160, 174, 192; 
+      --color-text-input: #EAEAEA; /* Very Light Gray */
+      --color-text-placeholder: #718096; /* Darker Cool Gray */
+      --color-text-inverted: #1A2C3D; /* Dark Desaturated Blue (for text on light accents) */
+      --color-border-main: #5A4D45; /* Slightly lighter than dark card_bg */
+      --color-border-input: var(--color-accent-green);
+      --color-button-accent-text: #111827; /* Dark text for light accents like teal-400 */
+      --color-highlight-yellow: #FBBF24; /* Amber-400 (Existing) */
+      --shadow-color-rgb: 0, 0, 0; /* Black for dark theme shadows */
+      --color-bright-yellow: #FEEA00; /* New Bright Yellow */
+      --color-header-title-purple: #7E44BF; /* New Purple for header title */
+      --vh: 1vh; /* Fallback for visual viewport height unit */
+    }
+
+    html.light {
+      /* Light Theme - Sky & Sand */
+      --color-primary: #A8E0FF; /* Lively Light Sky Blue */
+      --color-secondary: #82A7C2; /* Slightly Darker Sky Blue (Accent) */
+      --color-accent-green: #14B8A6; /* Teal-600 (Existing vibrant accent) */
+      --color-accent-coral: #EF4444; /* Red-500 (Existing vibrant accent) */
+      --color-card-bg: #E9DCC3; /* Light Sand Beige */
+      --color-header-bg: var(--color-bright-yellow); /* Medium Ocean Blue for Header - Updated */
+      --color-text-main: #2C3E50; /* Dark Slate Blue/Charcoal */
+      --color-text-muted: #7F8C8D; /* Greyish Cyan */
+      --color-text-muted-rgb: 127, 140, 141;
+      --color-text-input: #2C3E50; /* Dark Slate Blue/Charcoal */
+      --color-text-placeholder: #95A5A6; /* Lighter Greyish Cyan */
+      --color-text-inverted: #FFFFFF; /* White */
+      --color-border-main: #D4C7AD; /* Darker Sand */
+      --color-border-input: var(--color-accent-green);
+      --color-button-accent-text: #FFFFFF; /* White text for dark accents */
+      --color-highlight-yellow: #F59E0B; /* Amber-500 (Existing) */
+      --shadow-color-rgb: 44, 62, 80; /* Dark Slate Blue/Charcoal for subtle shadows */
+      --color-bright-yellow: #FEEA00; /* New Bright Yellow */
+      --color-header-title-purple: #7E44BF; /* New Purple for header title */
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--color-primary);
+      color: var(--color-text-main);
+      margin: 0;
+      padding: 0;
+      overscroll-behavior: none; /* Prevents pull-to-refresh on mobile */
+      font-family: 'Inter', sans-serif;
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    #root {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Styled Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--color-accent-green);
+      border-radius: 10px;
+      border: 2px solid var(--color-primary);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--color-secondary);
+    }
+    
+    input::placeholder, textarea::placeholder {
+      color: var(--color-text-placeholder);
+    }
+    
+    /* Custom select arrow color based on theme */
+    select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23A0AEC0' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e"); /* Updated to new --color-text-muted for dark */
+      background-position: right 0.5rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+      padding-right: 2.5rem;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html.light select {
+       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%237F8C8D' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e"); /* Updated to new --color-text-muted for light */
+    }
+
+    select option {
+        background-color: var(--color-card-bg);
+        color: var(--color-text-main);
+    }
+
+    .sticky-header-group {
+        position: sticky;
+        top: calc(4.5rem + 1px); /* Adjusted for slightly taller header */
+        z-index: 10;
+    }
+
+    /* Solid/3D Text Style */
+    .text-solid {
+      text-shadow: 0px 1px 0px var(--color-border-main), 0px 3px 2px rgba(var(--shadow-color-rgb), 0.35), 0px 5px 8px rgba(var(--shadow-color-rgb), 0.45);
+    }
+    html.light .text-solid {
+      text-shadow: 0px 1px 0px rgba(255,255,255,0.5), 0px 3px 2px rgba(var(--shadow-color-rgb), 0.2), 0px 5px 8px rgba(var(--shadow-color-rgb), 0.25);
+    }
+
+    /* Header Title Text Style */
+    .text-header-title-effect {
+        color: var(--color-header-title-purple) !important; /* Make text fill purple */
+        position: relative; 
+    }
+    
+    /* Custom Button Styles for "press" effect */
+    .btn-solid {
+      box-shadow: 0 4px 5px rgba(var(--shadow-color-rgb), 0.2), 0 2px 2px rgba(var(--shadow-color-rgb), 0.15), inset 0 -4px 0px rgba(var(--shadow-color-rgb),0.2);
+      transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+    }
+    .btn-solid:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 12px rgba(var(--shadow-color-rgb), 0.25), 0 4px 6px rgba(var(--shadow-color-rgb), 0.2), inset 0 -3px 0px rgba(var(--shadow-color-rgb),0.2);
+    }
+    .btn-solid:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 4px 5px rgba(var(--shadow-color-rgb), 0.35), inset 0 -2px 0px rgba(var(--shadow-color-rgb),0.1);
+    }
+    
+    .btn-solid.btn-danger {
+       box-shadow: 0 4px 5px rgba(var(--shadow-color-rgb), 0.2), 0 2px 2px rgba(var(--shadow-color-rgb), 0.15), inset 0 -4px 0px rgba(var(--shadow-color-rgb),0.3);
+    }
+     .btn-solid.btn-danger:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 12px rgba(var(--shadow-color-rgb), 0.25), 0 4px 6px rgba(var(--shadow-color-rgb), 0.2), inset 0 -3px 0px rgba(var(--shadow-color-rgb),0.3);
+    }
+    .btn-solid.btn-danger:active {
+       box-shadow: inset 0 4px 5px rgba(var(--shadow-color-rgb), 0.4), inset 0 -2px 0px rgba(var(--shadow-color-rgb),0.15);
+    }
+
+
+    /* Custom Card Style */
+    .card-solid {
+      box-shadow: 0 8px 16px -4px rgba(var(--shadow-color-rgb), 0.15), 0 12px 24px -6px rgba(var(--shadow-color-rgb), 0.2), 0 0 0 1px var(--color-border-main);
+    }
+    .card-solid:hover {
+       box-shadow: 0 10px 20px -5px rgba(var(--shadow-color-rgb), 0.2), 0 14px 28px -7px rgba(var(--shadow-color-rgb), 0.25), 0 0 0 1px var(--color-accent-green);
+    }
+
+    /* Custom Input Style */
+    .input-inset {
+      box-shadow: inset 0 1px 3px rgba(var(--shadow-color-rgb), 0.15);
+    }
+
+    /* Custom Shadows for Header and Nav */
+    .custom-shadow-header {
+      box-shadow: 0 4px 8px -2px rgba(var(--shadow-color-rgb), 0.2), /* Main drop shadow */
+                  inset 0 -3px 0px rgba(var(--shadow-color-rgb), 0.2); /* Bottom edge for solidity */
+    }
+    .custom-shadow-nav {
+      box-shadow: 0 -4px 8px -2px rgba(var(--shadow-color-rgb), 0.2), /* Main upward shadow */
+                  inset 0 3px 0px rgba(var(--shadow-color-rgb), 0.2);  /* Top edge for solidity */
+    }
+
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontWeight: {
+             'extrabold': '800',
+             'black': '900',
+          },
+          colors: {
+            primary: 'var(--color-primary)',
+            secondary: 'var(--color-secondary)',
+            accent_green: 'var(--color-accent-green)',
+            accent_coral: 'var(--color-accent-coral)',
+            card_bg: 'var(--color-card-bg)',
+            header_bg: 'var(--color-header-bg)',
+            text_main: 'var(--color-text-main)',
+            text_muted: 'var(--color-text-muted)',
+            text_input: 'var(--color-text-input)',
+            text_placeholder: 'var(--color-text-placeholder)',
+            text_inverted: 'var(--color-text-inverted)',
+            border_main: 'var(--color-border-main)',
+            border_input: 'var(--color-border-input)',
+            button_accent_text: 'var(--color-button-accent-text)',
+            highlight_yellow: 'var(--color-highlight-yellow)',
+            bright_yellow: 'var(--color-bright-yellow)', 
+            header_title_purple: 'var(--color-header-title-purple)', 
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            header_title: ['Poppins', 'sans-serif'], // Changed from bubblegum to header_title and Poppins
+          },
+          boxShadow: {
+            'inner-strong': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.15)',
+          },
+          minHeight: { // Added for --vh support if needed directly in Tailwind config
+            '[calc(var(--vh,1vh)*100)]': 'calc(var(--vh, 1vh) * 100)',
+          }
+        }
+      }
+    }
+  </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Additional global styles if needed */
+body {
+  margin: 0;
+  padding: 0;
+}
